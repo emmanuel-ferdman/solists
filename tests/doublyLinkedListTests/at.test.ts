@@ -74,6 +74,24 @@ function testAt(dsClass) {
       assert.equal(ds.at(index), array.at(index));
     });
 
+    it('should check "at" of index -6 in list [0,1,2,3,4,5]', () => {
+      const array = [0, 1, 2, 3, 4, 5];
+      const index = -6;
+      const ds = new dsClass(array);
+      assert.equal(ds.length, array.length);
+      assert(ds.isEqual(array));
+      assert.equal(ds.at(index), array.at(index));
+    });
+
+    it('should check "at" of index -1 in list [42]', () => {
+      const array = [42];
+      const index = -1;
+      const ds = new dsClass(array);
+      assert.equal(ds.length, array.length);
+      assert(ds.isEqual(array));
+      assert.equal(ds.at(index), array.at(index));
+    });
+
     it('should check "at" of index -10 in list [0,1,2,3,4,5]', () => {
       const array = [0, 1, 2, 3, 4, 5];
       const index = -10;

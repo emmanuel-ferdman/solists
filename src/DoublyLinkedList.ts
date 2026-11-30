@@ -30,7 +30,7 @@ export class DoublyLinkedList<T, O extends SoListOptions = SoListOptions> {
   // Public native Array methods
 
   public at(index: number): T | undefined {
-    if (this.length === 0 || Math.abs(index) >= this.length) {
+    if (this.length === 0 || Math.abs(index) > this.length) {
       return undefined;
     }
     index = this._toAbsoluteIndex(index, this.length);

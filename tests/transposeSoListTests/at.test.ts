@@ -94,6 +94,30 @@ function testAt() {
       });
     });
 
+    it('should check "at" of indices [-6] in list [0,1,2,3,4,5]', () => {
+      const array = [0, 1, 2, 3, 4, 5];
+      const inputs = [{ expectedArray: [0, 1, 2, 3, 4, 5], expectedValue: 0, index: -6 }];
+      const ds = new TransposeSoList(array);
+      assert.equal(ds.length, array.length);
+      assert(ds.isEqual(array));
+      inputs.forEach((input) => {
+        assert.equal(ds.at(input.index), input.expectedValue);
+        assert(ds.isEqual(input.expectedArray));
+      });
+    });
+
+    it('should check "at" of indices [-1] in list [42]', () => {
+      const array = [42];
+      const inputs = [{ expectedArray: [42], expectedValue: 42, index: -1 }];
+      const ds = new TransposeSoList(array);
+      assert.equal(ds.length, array.length);
+      assert(ds.isEqual(array));
+      inputs.forEach((input) => {
+        assert.equal(ds.at(input.index), input.expectedValue);
+        assert(ds.isEqual(input.expectedArray));
+      });
+    });
+
     it('should check "at" of indices [-10,10,Infinity] in list [0,1,2,3,4,5]', () => {
       const array = [0, 1, 2, 3, 4, 5];
       const inputs = [
